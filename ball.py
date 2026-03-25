@@ -15,8 +15,10 @@ class Ball:
     def move(self):
         self.x += self.vel_x
         self.y += self.vel_y
+        self.hit_wall = False
         if self.y <= 0 or self.y >= HEIGHT - BALL_SIZE:
             self.vel_y = -self.vel_y
+            self.hit_wall = True
 
     def rect(self):
         return pygame.Rect(self.x, self.y, BALL_SIZE, BALL_SIZE)

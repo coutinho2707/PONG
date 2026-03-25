@@ -5,6 +5,7 @@ from ball import Ball
 from paddle import Paddle
 from score import ScoreBoard
 from menu import Menu
+from sound import SoundManager
 
 
 class Game:
@@ -14,6 +15,7 @@ class Game:
         pygame.display.set_caption("Pong")
         self.clock = pygame.time.Clock()
         self.menu = Menu(self.screen)
+        self.sound = SoundManager()
 
     def play(self):
         player1 = Paddle(15, HEIGHT // 2 - PADDLE_HEIGHT // 2)
@@ -21,29 +23,39 @@ class Game:
         ball = Ball()
         scoreboard = ScoreBoard()
 
+        self.sound.play_music()
+
         while True:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
+                    self.sound.stop_music()
                     return False
 
             ball.move()
 
             if ball.rect().colliderect(player1.rect()) or ball.rect().colliderect(player2.rect()):
                 ball.vel_x = -ball.vel_x
+                self.sound.play_hit()
 
             if ball.x <= 0:
                 scoreboard.add_point(2)
                 ball.reset()
                 ball.vel_x = -ball.vel_x
                 if scoreboard.score2 >= MAX_SCORE:
+                    self.sound.stop_music()
+                    self.sound.play_opponent_win()
                     return True
+                self.sound.play_opponent_score()
 
             if ball.x >= WIDTH - BALL_SIZE:
                 scoreboard.add_point(1)
                 ball.reset()
                 ball.vel_x = -ball.vel_x
                 if scoreboard.score1 >= MAX_SCORE:
+                    self.sound.stop_music()
+                    self.sound.play_player_win()
                     return True
+                self.sound.play_player_score()
 
             keys = pygame.key.get_pressed()
             if keys[pygame.K_UP]:
