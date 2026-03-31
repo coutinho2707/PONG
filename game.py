@@ -34,13 +34,12 @@ class Game:
             ball.move()
 
             if ball.rect().colliderect(player1.rect()) or ball.rect().colliderect(player2.rect()):
-                ball.vel_x = -ball.vel_x
+                ball.bounce_paddle()
                 self.sound.play_hit()
 
             if ball.x <= 0:
                 scoreboard.add_point(2)
                 ball.reset()
-                ball.vel_x = -ball.vel_x
                 if scoreboard.score2 >= MAX_SCORE:
                     self.sound.stop_music()
                     self.sound.play_opponent_win()
@@ -50,7 +49,6 @@ class Game:
             if ball.x >= WIDTH - BALL_SIZE:
                 scoreboard.add_point(1)
                 ball.reset()
-                ball.vel_x = -ball.vel_x
                 if scoreboard.score1 >= MAX_SCORE:
                     self.sound.stop_music()
                     self.sound.play_player_win()
